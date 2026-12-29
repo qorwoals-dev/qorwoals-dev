@@ -18,7 +18,6 @@ I am a student learning app development. Adding AI features to my apps made me c
 - **Overview** — The task is to identify which of 18 LLMs wrote a short passage.
 - **Solo result** — Public score of **0.694, about the top 7% of 6,012 teams** (as of Nov 16, 2026). The score came from reproducing a public notebook. None of my 10 modified submissions beat its baseline.
 - **What I learned** — Settings that improved my local score did worse on the leaderboard. To find out why, I trained a classifier to tell my validation data from the official data, and it separated them easily (AUC 0.903). My validation data did not resemble the real data. I chose the public dataset closest to the official one (AUC 0.561) and built a new 1,726-row validation set.
-- **Now** — Still competing, as part of the LingByte team. The code stays private while the competition is running.
 - **Competition** — [kaggle.com/competitions/name-that-llm](https://www.kaggle.com/competitions/name-that-llm)
 
 ### ② Kaggle Analysis Agent
@@ -26,7 +25,7 @@ I am a student learning app development. Adding AI features to my apps made me c
 - **Extended to** — The Google Quantum AI circuit competition and Enveda CASMI 2026.
 - **Tech** — Python, Kaggle CLI, Claude
 
-### ③ Local Judge Agent
+### ③ Problem-Solving Agent
 - **Overview** — Fetches prompt, algorithm, and SQL problems, solves them with a local LLM, and writes up the solutions.
 - **How it works** — When an answer is wrong, the agent feeds back the failing input and output and tries again. Prompts are also tested on unseen cases to filter out ones that only memorized answers.
 - **Result** — 45 problems passed on the site, 7,700 points (as of Nov 20, 2026)
@@ -45,7 +44,7 @@ I am a student learning app development. Adding AI features to my apps made me c
 - **Repository** — [https://github.com/qorwoals-dev/muldeulda](https://github.com/qorwoals-dev/muldeulda)
 
 ### ⑤ Tech Blog Automation
-- **Overview** — A pipeline that researches, writes, and publishes one post a day each on Android, Flutter, and deep learning. I set the rules for topics, source research, fact-checking, and publishing. An LLM writes the posts and I review them after they go up. It uses no paid API.
+- **Overview** — A pipeline that researches, writes, and publishes one post a day each on Android, Flutter, and deep learning. I set the rules for topics, source research, fact-checking, and publishing. An LLM writes the posts and I review them after they go up.
 - **Tech** — Claude, Jekyll, GitHub Pages
 - **Blog** — [https://qorwoals-dev.github.io](https://qorwoals-dev.github.io) · [Repository](https://github.com/qorwoals-dev/qorwoals-dev.github.io)
 
@@ -59,18 +58,14 @@ I am a student learning app development. Adding AI features to my apps made me c
 - **Overview** — Users swipe cards to match, then arrange trades by chat. I built more than 30 screens alone and designed 16 database tables. Payment is still simulated.
 - **Tech** — Flutter, Supabase, FCM
 
-### ⑦ PDF Analysis Pipeline
-- **Overview** — Extracts text, tables, and metadata from PDFs and uses an LLM to write summaries and key figures. Long documents are analyzed in parts and merged, and scanned documents are read as page images.
-- **Tech** — Python, PyMuPDF, pdfplumber, Claude API
-
 ## Team and Club
 
-### ⑧ Dadot — interview prep from company filings and news (SWYP team of 5)
+### ⑦ Dadot — interview prep from company filings and news (SWYP team of 5)
 - **Overview** — An app for learning company filings and news through quizzes and practicing spoken interview answers.
 - **Role** — Flutter development. I built more than 30 screens and handled the differences between Android and iOS speech recognition. We released a beta through TestFlight.
 - **Tech** — Flutter, Riverpod, go_router, Firebase
 
-### ⑨ Built in the Advanced IT Club (vice president)
+### ⑧ Built in the Advanced IT Club (vice president)
 
 | Name | What it does | Tech |
 |---|---|---|
