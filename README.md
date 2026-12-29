@@ -1,129 +1,121 @@
-**한국어** | [English](./README.en.md)
+**English** | [한국어](./README.ko.md)
 
-# AI 활동 포트폴리오
+# AI Activity Portfolio
 
-**백재민 (Jaemin Baek)** · 대진전자통신고등학교 AISW과 · [jaeminback.dev@gmail.com](mailto:jaeminback.dev@gmail.com)
+**Jaemin Baek (백재민)** · Daejin Electronics and Communications High School · [jaeminback.dev@gmail.com](mailto:jaeminback.dev@gmail.com)
 
-앱 개발을 공부하는 학생입니다. 앱에 AI 기능을 붙이다가 모델이 어디서 틀리는지 궁금해져, 캐글과 연구로 AI를 배우고 있습니다.
+I am a student learning app development. Adding AI features to my apps made me curious about where models fail, so I am now learning AI through Kaggle and research.
 
-[GitHub](https://github.com/qorwoals-dev) · [기술 블로그](https://qorwoals-dev.github.io) · [Kaggle](https://www.kaggle.com/jaeminback2da)
+[GitHub](https://github.com/qorwoals-dev) · [Tech blog](https://qorwoals-dev.github.io) · [Kaggle](https://www.kaggle.com/jaeminback2da)
 
 ---
 
-# 1. 프로젝트
+# 1. Projects
 
-## 개인 프로젝트
+## Personal Projects
 
-### ① Kaggle — Name That LLM (첫 캐글 대회)
-- **개요** — 짧은 글을 보고 18개 LLM 중 어떤 모델이 썼는지 맞히는 대회입니다.
-- **개인전 결과** — 공개 점수 **0.694, 6,012팀 중 상위 약 7%** (2026.11.16 기준). 이 점수는 공개 노트북을 재현해 얻은 것이고, 직접 바꾼 변형 10회는 기준 점수를 넘지 못했습니다.
-- **배운 것** — 로컬에서 좋아진 설정이 리더보드에서는 떨어졌습니다. 원인을 찾으려고 검증 데이터와 공식 데이터를 구분하는 판별기를 만들었더니 AUC 0.903으로 쉽게 구분됐습니다. 검증 데이터가 실제와 달랐던 것입니다. 공식 데이터와 가장 비슷한 공개 데이터(AUC 0.561)를 골라 1,726행짜리 검증 세트를 새로 만들었습니다.
-- **대회** — [kaggle.com/competitions/name-that-llm](https://www.kaggle.com/competitions/name-that-llm)
+### ① Kaggle — Name That LLM (my first Kaggle competition)
+- **Overview** — The task is to identify which of 18 LLMs wrote a short passage.
+- **Solo result** — Public score of **0.694, about the top 7% of 6,012 teams** (as of Nov 16, 2026). The score came from reproducing a public notebook. None of my 10 modified submissions beat its baseline.
+- **What I learned** — Settings that improved my local score did worse on the leaderboard. To find out why, I trained a classifier to tell my validation data from the official data, and it separated them easily (AUC 0.903). My validation data did not resemble the real data. I chose the public dataset closest to the official one (AUC 0.561) and built a new 1,726-row validation set.
+- **Competition** — [kaggle.com/competitions/name-that-llm](https://www.kaggle.com/competitions/name-that-llm)
 
-### ② 캐글 분석 에이전트
-- **개요** — 상위 공개 노트북의 변경점, 리더보드, 내 제출 기록을 한 대시보드에 모으는 도구입니다. 코드 교체부터 실행 확인, 하루 제출 한도 확인, 제출까지 명령 하나로 처리합니다.
-- **확장** — Name That LLM에서 시작해 Google Quantum AI 양자 회로 대회와 Enveda CASMI 2026에도 쓸 수 있게 넓혔습니다.
-- **기술** — Python, Kaggle CLI, Claude
+### ② Kaggle Analysis Agent
+- **Overview** — Collects changes in top public notebooks, the leaderboard, and my submissions in one dashboard. A single command swaps in code, checks the run and the daily limit, and submits.
+- **Extended to** — The Google Quantum AI circuit competition and Enveda CASMI 2026.
+- **Tech** — Python, Kaggle CLI, Claude
 
-### ③ 문제 풀이 에이전트
-- **개요** — 프롬프트, 알고리즘, SQL 문제를 가져와 로컬 LLM으로 풀고 풀이 문서까지 쓰는 에이전트입니다.
-- **방식** — 틀리면 틀린 입력과 출력을 알려주고 다시 풀게 합니다. 프롬프트 문제는 처음 보는 케이스로 한 번 더 확인해, 답만 외운 프롬프트를 걸러냅니다.
-- **결과** — 사이트 통과 45문제, 7,700점 (2026.11.20 기준)
+### ③ Problem-Solving Agent
+- **Overview** — Fetches prompt, algorithm, and SQL problems, solves them with a local LLM, and writes up the solutions.
+- **How it works** — When an answer is wrong, the agent feeds back the failing input and output and tries again. Prompts are also tested on unseen cases to filter out ones that only memorized answers.
+- **Result** — 45 problems passed on the site, 7,700 points (as of Nov 20, 2026)
 
-  | 갈래 | 통과 | 점수 |
+  | Track | Passed | Points |
   |---|:---:|:---:|
   | SQL | 26 | 5,300 |
-  | 알고리즘 | 14 | 1,400 |
-  | 프롬프트 | 5 | 1,000 |
+  | Algorithm | 14 | 1,400 |
+  | Prompt | 5 | 1,000 |
 
-- **기술** — Node.js, Ollama
+- **Tech** — Node.js, Ollama
 
-### ④ 착톤 — 얼굴 사진으로 퍼스널 컬러를 진단하는 앱
-- **개요** — 사진 전체의 색으로 진단하면 배경에 영향을 받습니다. 그래서 ML Kit으로 얼굴을 찾고 뺨 색만 분석하게 했습니다. 결과는 어울리는 색 카드와 QR로 보여줍니다.
-- **기술** — Flutter, Google ML Kit
-- **저장소** — [https://github.com/qorwoals-dev/muldeulda](https://github.com/qorwoals-dev/muldeulda)
+### ④ ChakTone — a personal color app that works from one face photo
+- **Overview** — Using the colors of the whole photo lets the background affect the result. The app finds the face with ML Kit and analyzes only the cheeks. Results appear as matching color cards and a QR code.
+- **Tech** — Flutter, Google ML Kit
+- **Repository** — [https://github.com/qorwoals-dev/muldeulda](https://github.com/qorwoals-dev/muldeulda)
 
-### ⑤ 기술 블로그 자동화
-- **개요** — Android, Flutter, 딥러닝 글을 매일 한 편씩 조사하고 써서 올리는 파이프라인입니다. 주제 선정, 원문 조사, 사실 확인, 게시 규칙을 직접 정했고, 글은 LLM이 쓰며 게시 후 제가 검토합니다.
-- **기술** — Claude, Jekyll, GitHub Pages
-- **블로그** — [https://qorwoals-dev.github.io](https://qorwoals-dev.github.io) · [저장소](https://github.com/qorwoals-dev/qorwoals-dev.github.io)
+### ⑤ Tech Blog Automation
+- **Overview** — A pipeline that researches, writes, and publishes one post a day each on Android, Flutter, and deep learning. I set the rules for topics, source research, fact-checking, and publishing. An LLM writes the posts and I review them after they go up.
+- **Tech** — Claude, Jekyll, GitHub Pages
+- **Blog** — [https://qorwoals-dev.github.io](https://qorwoals-dev.github.io) · [Repository](https://github.com/qorwoals-dev/qorwoals-dev.github.io)
 
-<details><summary>화면 보기</summary>
+<details><summary>View screenshot</summary>
 
-<img src="./projects/tech_blog.png" alt="기술 블로그 첫 화면" width="720"/>
+<img src="./projects/tech_blog.png" alt="Tech blog home page" width="720"/>
 
 </details>
 
-### ⑥ SWAP-FIT — 안 입는 옷을 바꿔 입는 의류 교환 앱
-- **개요** — 카드를 넘겨 매칭하고 채팅으로 교환합니다. 혼자 30개 이상의 화면을 만들고 데이터베이스 테이블 16개를 설계했습니다. 결제는 아직 모의 결제입니다.
-- **기술** — Flutter, Supabase, FCM
+### ⑥ SWAP-FIT — a clothing swap app
+- **Overview** — Users swipe cards to match, then arrange trades by chat. I built more than 30 screens alone and designed 16 database tables. Payment is still simulated.
+- **Tech** — Flutter, Supabase, FCM
 
-## 팀 · 동아리
+## Team and Club
 
-### ⑦ Dadot — 기업 공시와 뉴스로 면접을 준비하는 앱 (SWYP 5인 팀)
-- **개요** — 지원 기업의 공시와 뉴스를 퀴즈로 익히고 면접 답변을 음성으로 연습하는 앱입니다.
-- **역할** — Flutter 앱 개발. 30개 이상의 화면을 만들고 Android와 iOS의 음성 인식 동작 차이를 맞췄습니다. TestFlight로 베타 배포했습니다.
-- **기술** — Flutter, Riverpod, go_router, Firebase
+### ⑦ Dadot — interview prep from company filings and news (SWYP team of 5)
+- **Overview** — An app for learning company filings and news through quizzes and practicing spoken interview answers.
+- **Role** — Flutter development. I built more than 30 screens and handled the differences between Android and iOS speech recognition. We released a beta through TestFlight.
+- **Tech** — Flutter, Riverpod, go_router, Firebase
 
-### ⑧ 정보기술전공심화 동아리에서 만든 것 (부대표)
+### ⑧ Built in the Advanced IT Club (vice president)
 
-| 이름 | 내용 | 기술 |
+| Name | What it does | Tech |
 |---|---|---|
-| 퍼스널 컬러 진단 앱 | 얼굴 특징점을 기기 안에서 찾아 진단. 벡스코 AI KOREA 부스에서 관람객에게 시연 | Kotlin, CameraX, ML Kit |
-| CAS Researcher | 사진 속 문자를 읽어 화학물질 정보를 조회 | Python, OpenCV, EasyOCR, PubChem API |
-| 분리해줘 | 사진으로 분리배출 방법을 안내 | Kotlin, Jetpack Compose, Google Vision AI |
-| [Check-On](https://github.com/qorwoals-dev/Check_On_daejin) | 작업장 체감온도를 재서 온열질환을 예방. 체크리스트 화면과 체감온도 경고 전환을 맡음 | Python, Tkinter, Arduino |
-| 문화재GO | 문화재를 찾아가 카드를 모으는 위치 기반 앱 | Kotlin, Google Maps API |
+| Personal Color App | Finds facial landmarks on the device. Demonstrated to visitors at our AI KOREA booth at BEXCO | Kotlin, CameraX, ML Kit |
+| CAS Researcher | Reads text in a photo and looks up chemical information | Python, OpenCV, EasyOCR, PubChem API |
+| BunriHaejwo | Explains how to recycle an item from a photo | Kotlin, Jetpack Compose, Google Vision AI |
+| [Check-On](https://github.com/qorwoals-dev/Check_On_daejin) | Measures the heat index at work to prevent heat illness. I built the checklist screen and the heat alert flow | Python, Tkinter, Arduino |
+| Munhwajae GO | Location-based app for visiting heritage sites and collecting cards | Kotlin, Google Maps API |
 
 ---
 
-# 2. 연구 (진행 중)
+# 2. Research (in progress)
 
-### 소형 LLM이 한국어 답변을 제대로 채점할 수 있는가
-- 개인 PC에서 돌아가는 작은 LLM에게 한국어 답변 채점을 맡겨도 되는지 실험하고 있습니다. 단독 저자로 2027 동계 청소년 IT학술대회 투고를 준비 중이며, 결과는 실험이 끝난 뒤 정리할 예정입니다.
-- **저장소** — [https://github.com/qorwoals-dev/korean-small-judge](https://github.com/qorwoals-dev/korean-small-judge)
-
----
-
-# 3. 수상 및 자격
-
-<!-- 증빙 사진 넣는 법: awards 폴더에 사진을 올리고, 해당 항목 아래에 다음을 붙여 넣으세요.
-<details><summary>증빙 보기</summary>
-
-<img src="./awards/파일이름.jpg" alt="설명" width="720"/>
-
-</details>
--->
-
-### ① 2026 — 부산광역시 기능경기대회 은상 (모바일앱개발)
-- 제한 시간 안에 요구사항대로 모바일 앱을 완성하는 대회입니다. 과제 앱을 연습 저장소 10개 이상으로 반복해 만들며 준비했습니다.
-
-### ② 2026 — 제6회 부산 청소년 창업경진대회 장려상
-
-### ③ 2026 — 교내 드론 해커톤 1위
-
-### ④ 프로그래밍기능사 (국가기술자격)
+### Can small LLMs grade Korean answers reliably?
+- I am testing whether small LLMs that run on a personal PC can be trusted to grade Korean answers. I am the sole author and am preparing it for a Korean youth IT conference in winter 2027. I will add results once the experiments are finished.
+- **Repository** — [https://github.com/qorwoals-dev/korean-small-judge](https://github.com/qorwoals-dev/korean-small-judge)
 
 ---
 
-# 4. 관련 학습
+# 3. Awards and Certificates
 
-### ① 2026.10 ~ 2026.12 — SWYP 모바일 7기 4팀 수료
-- PM, 디자이너, 개발자가 한 팀으로 앱을 만드는 과정입니다. Dadot의 앱 개발을 맡았습니다.
+### ① 2026 — Silver Prize, Busan Skills Competition (Mobile App Development)
+- Competitors build a mobile app to specification within a time limit. I prepared by building task apps repeatedly across more than 10 practice repositories.
 
-### ② 그 밖의 활동
-- 부경대학교 보안영재 프로그램
-- 부산 SWAI 라즈베리파이 심화 프로젝트
-- 코드페어 해커톤, AWS DeepRacer 참가
-- 벡스코 AI KOREA 부스, 직업교육 박람회 학과 홍보 부스 운영
+### ② 2026 — Encouragement Prize, 6th Busan Youth Startup Competition
+
+### ③ 2026 — 1st Place, School Drone Hackathon
+
+### ④ Craftsman Programming (Korean national technical certificate)
 
 ---
 
-# 5. 기술
+# 4. Related Learning
 
-| 분야 | 사용해 본 기술 |
+### ① Oct – Dec 2026 — SWYP Mobile 7th Cohort, Team 4 (completed)
+- A program where PMs, designers, and developers build an app as one team. I worked on app development for Dadot.
+
+### ② Other activities
+- Pukyong National University security program for gifted students
+- Busan SWAI advanced Raspberry Pi project
+- Code Fair hackathon, AWS DeepRacer
+- Ran booths at AI KOREA (BEXCO) and a vocational education fair
+
+---
+
+# 5. Skills
+
+| Area | What I have used |
 |---|---|
-| AI · 데이터 | Python, pandas, scikit-learn, llama.cpp, Ollama, Hugging Face, Google ML Kit, OpenCV, EasyOCR |
-| 앱 | Flutter, Dart, Riverpod, Kotlin, Jetpack Compose |
-| 백엔드 · 도구 | Supabase, Firebase, Node.js, Git, Figma |
-| 하드웨어 | Arduino |
+| AI and data | Python, pandas, scikit-learn, llama.cpp, Ollama, Hugging Face, Google ML Kit, OpenCV, EasyOCR |
+| Apps | Flutter, Dart, Riverpod, Kotlin, Jetpack Compose |
+| Backend and tools | Supabase, Firebase, Node.js, Git, Figma |
+| Hardware | Arduino |
