@@ -44,7 +44,7 @@
 - **저장소** — [https://github.com/qorwoals-dev/muldeulda](https://github.com/qorwoals-dev/muldeulda)
 
 ### ⑤ 기술 블로그 자동화
-- **개요** — Android, Flutter, 딥러닝 글을 매일 한 편씩 조사하고 써서 올리는 파이프라인입니다. 주제 선정, 원문 조사, 사실 확인, 게시 규칙을 직접 정했고, 글은 LLM이 쓰며 게시 후 제가 검토합니다. 유료 API는 쓰지 않습니다.
+- **개요** — Android, Flutter, 딥러닝 글을 매일 한 편씩 조사하고 써서 올리는 파이프라인입니다. 주제 선정, 원문 조사, 사실 확인, 게시 규칙을 직접 정했고, 글은 LLM이 쓰며 게시 후 제가 검토합니다.
 - **기술** — Claude, Jekyll, GitHub Pages
 - **블로그** — [https://qorwoals-dev.github.io](https://qorwoals-dev.github.io) · [저장소](https://github.com/qorwoals-dev/qorwoals-dev.github.io)
 
