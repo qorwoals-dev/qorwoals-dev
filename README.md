@@ -6,7 +6,7 @@
 
 I am a student learning app development. Adding AI features to my apps made me curious about where models fail, so I am now learning AI through Kaggle and research.
 
-[GitHub](https://github.com/qorwoals-dev) · [Tech blog](https://qorwoals-dev.github.io) · [Kaggle](https://www.kaggle.com/jaeminback2da)
+[GitHub](https://github.com/qorwoals-dev) · [Tech blog](https://qorwoals-dev.github.io) · [Kaggle](https://www.kaggle.com/jaeminback2da) · [LinkedIn](https://www.linkedin.com/in/%EC%9E%AC%EB%AF%BC-%EB%B0%B1-00a03b405)
 
 ---
 

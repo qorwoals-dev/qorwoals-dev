@@ -6,7 +6,7 @@
 
 앱 개발을 공부하는 학생입니다. 앱에 AI 기능을 붙이다가 모델이 어디서 틀리는지 궁금해져, 캐글과 연구로 AI를 배우고 있습니다.
 
-[GitHub](https://github.com/qorwoals-dev) · [기술 블로그](https://qorwoals-dev.github.io) · [Kaggle](https://www.kaggle.com/jaeminback2da)
+[GitHub](https://github.com/qorwoals-dev) · [기술 블로그](https://qorwoals-dev.github.io) · [Kaggle](https://www.kaggle.com/jaeminback2da) · [LinkedIn](https://www.linkedin.com/in/%EC%9E%AC%EB%AF%BC-%EB%B0%B1-00a03b405)
 
 ---
 
